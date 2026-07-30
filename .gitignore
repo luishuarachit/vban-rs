@@ -9,6 +9,7 @@ Cargo.lock
 # Reference projects (external)
 ref-go/
 ref-python/
+Voicemeeter-SDK/
 
 # Internal development docs
 auxdocs/
