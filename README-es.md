@@ -93,8 +93,8 @@ accesible el protocolo VBAN a la comunidad de código abierto.
 vban-rs está en desarrollo activo y agradecemos comentarios, informes de errores
 y sugerencias. Incluso si solo lo probaste y no funcionó — eso es valioso.
 
-- **Reportar problemas:** [https://github.com/anomalyco/vban-rs/issues](https://github.com/anomalyco/vban-rs/issues)
-- **Iniciar una discusión:** [https://github.com/anomalyco/vban-rs/discussions](https://github.com/anomalyco/vban-rs/discussions)
+- **Reportar problemas:** [https://github.com/luishuarachit/vban-rs/issues](https://github.com/luishuarachit/vban-rs/issues)
+- **Iniciar una discusión:** [https://github.com/luishuarachit/vban-rs/discussions](https://github.com/luishuarachit/vban-rs/discussions)
 - **Enviar comentarios directamente:** abre un issue o discusión en GitHub
 
 Áreas donde especialmente agradecemos aportes:

@@ -93,8 +93,8 @@ protocol accessible to the broader open-source community.
 vban-rs is in active development and we welcome feedback, bug reports, and
 suggestions. Even if you just tried it and it didn't work — that's valuable.
 
-- **Report issues:** [https://github.com/anomalyco/vban-rs/issues](https://github.com/anomalyco/vban-rs/issues)
-- **Start a discussion:** [https://github.com/anomalyco/vban-rs/discussions](https://github.com/anomalyco/vban-rs/discussions)
+- **Report issues:** [https://github.com/luishuarachit/vban-rs/issues](https://github.com/luishuarachit/vban-rs/issues)
+- **Start a discussion:** [https://github.com/luishuarachit/vban-rs/discussions](https://github.com/luishuarachit/vban-rs/discussions)
 - **Send feedback directly:** open an issue or start a discussion on GitHub
 
 Areas where we especially welcome input:

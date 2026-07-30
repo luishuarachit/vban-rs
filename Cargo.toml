@@ -16,8 +16,8 @@ members = [
 version = "0.9.0"
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/anomalyco/vban-rs"
-authors = ["anomalyco"]
+repository = "https://github.com/luishuarachit/vban-rs"
+authors = ["luishuarachit"]
 
 # Feature flags at the workspace level are handled by individual crate features.
 # See each crate's Cargo.toml for its feature configuration.
