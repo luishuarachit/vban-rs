@@ -1,0 +1,12 @@
+[package]
+name = "vban-rt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Real-time state mirror for Voicemeeter"
+
+[dependencies]
+vban-core = { path = "../vban-core" }
+
+[dev-dependencies]

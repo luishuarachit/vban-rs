@@ -1,0 +1,17 @@
+/target
+**/*.rs.bk
+Cargo.lock
+*.dll
+*.so
+*.dylib
+.DS_Store
+
+# Reference projects (external)
+ref-go/
+ref-python/
+
+# Internal development docs
+auxdocs/
+
+# AI agent guidelines (internal)
+AGENTS.md

@@ -1,0 +1,116 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-ffi:
+    name: Build vban-ffi (${{ matrix.target }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            runner: windows-latest
+            ext: dll
+            artifact: vban-ffi-windows-x64.dll
+          - target: x86_64-unknown-linux-gnu
+            runner: ubuntu-latest
+            ext: so
+            artifact: libvban-ffi-linux-x64.so
+          - target: x86_64-apple-darwin
+            runner: macos-13
+            ext: dylib
+            artifact: libvban-ffi-macos-x64.dylib
+          - target: aarch64-apple-darwin
+            runner: macos-14
+            ext: dylib
+            artifact: libvban-ffi-macos-arm64.dylib
+          - target: aarch64-unknown-linux-gnu
+            runner: ubuntu-latest
+            ext: so
+            artifact: libvban-ffi-linux-arm64.so
+            packages: gcc-aarch64-linux-gnu
+          - target: armv7-unknown-linux-gnueabihf
+            runner: ubuntu-latest
+            ext: so
+            artifact: libvban-ffi-linux-armv7.so
+            packages: gcc-arm-linux-gnueabihf
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Install cross toolchain
+        if: matrix.packages != ''
+        run: sudo apt-get update && sudo apt-get install -y ${{ matrix.packages }}
+      - name: Build vban-ffi
+        run: cargo build --release --target ${{ matrix.target }} -p vban-ffi
+      - name: Rename artifact
+        shell: bash
+        run: |
+          ext=${{ matrix.ext }}
+          artifact=${{ matrix.artifact }}
+          # Windows generates .dll.lib and .dll.pdb too
+          if [ "$ext" = "dll" ]; then
+            cp "target/${{ matrix.target }}/release/vban_ffi.$ext" "$artifact"
+          else
+            cp "target/${{ matrix.target }}/release/libvban_ffi.$ext" "$artifact"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.artifact }}
+
+  build-wasm:
+    name: Build vban-wasm (wasm32)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Install wasm-pack
+        run: curl -sSfL https://github.com/rustwasm/wasm-pack/releases/download/v0.13.1/wasm-pack-v0.13.1-x86_64-unknown-linux-musl.tar.gz | tar xz -C /tmp && sudo mv /tmp/wasm-pack-v0.13.1-x86_64-unknown-linux-musl/wasm-pack /usr/local/bin/wasm-pack
+      - name: Build vban-wasm
+        run: wasm-pack build crates/vban-wasm --target web --out-dir wasm-out
+      - name: Package wasm artifacts
+        run: |
+          mkdir -p wasm-pkg
+          cp wasm-out/vban_wasm_bg.wasm wasm-pkg/
+          cp wasm-out/vban_wasm.js wasm-pkg/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vban-wasm-web
+          path: wasm-pkg/
+
+  create-release:
+    name: Create GitHub Release
+    needs: [build-ffi, build-wasm]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Generate checksums
+        run: |
+          cd artifacts
+          find . -type f -exec sha256sum {} \; > ../checksums.txt
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: vban-rs ${{ github.ref_name }}
+          body: "Pre-built binaries for vban-rs ${{ github.ref_name }}. See [README-en.md](https://github.com/luishuarachit/vban-rs/blob/main/README-en.md) for usage."
+          draft: false
+          prerelease: false
+          files: |
+            artifacts/**/*
+            checksums.txt

@@ -1,0 +1,20 @@
+[package]
+name = "vban-service"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "High-level Voicemeeter client orchestration"
+
+[dependencies]
+vban-core = { path = "../vban-core" }
+vban-text = { path = "../vban-text" }
+vban-rt = { path = "../vban-rt" }
+vban-audio = { path = "../vban-audio" }
+vban-midi = { path = "../vban-midi" }
+
+[features]
+e2e = []
+
+[dev-dependencies]
+proptest = "1"

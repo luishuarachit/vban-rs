@@ -1,0 +1,26 @@
+[package]
+name = "vban-fuzz"
+version = "0.0.1"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+
+[dependencies.vban-core]
+path = "../crates/vban-core"
+
+[dependencies.vban-rt]
+path = "../crates/vban-rt"
+
+[dependencies.vban-audio]
+path = "../crates/vban-audio"
+
+[dependencies.vban-midi]
+path = "../crates/vban-midi"
+
+# Prevent this from interfering with workspace
+[workspace]

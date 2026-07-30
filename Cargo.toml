@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/vban-core",
+    "crates/vban-transport",
+    "crates/vban-text",
+    "crates/vban-rt",
+    "crates/vban-audio",
+    "crates/vban-midi",
+    "crates/vban-service",
+    "crates/vban-ffi",
+    "crates/vban-wasm",
+]
+
+[workspace.package]
+version = "0.9.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/anomalyco/vban-rs"
+authors = ["anomalyco"]
+
+# Feature flags at the workspace level are handled by individual crate features.
+# See each crate's Cargo.toml for its feature configuration.

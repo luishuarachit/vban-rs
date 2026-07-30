@@ -1,0 +1,19 @@
+[package]
+name = "vban-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "FFI bindings for Voicemeeter Remote API"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+vban-service = { path = "../vban-service" }
+
+[dev-dependencies]
+proptest = "1"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.52"

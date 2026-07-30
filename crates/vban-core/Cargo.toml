@@ -1,0 +1,10 @@
+[package]
+name = "vban-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Core protocol types for the VBAN protocol suite"
+
+[dev-dependencies]
+proptest = "1"

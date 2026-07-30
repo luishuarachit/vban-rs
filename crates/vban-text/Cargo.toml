@@ -1,0 +1,13 @@
+[package]
+name = "vban-text"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "TEXT command client for Voicemeeter"
+
+[dependencies]
+vban-core = { path = "../vban-core" }
+vban-transport = { path = "../vban-transport" }
+
+[dev-dependencies]

@@ -1,0 +1,22 @@
+[package]
+name = "vban-transport"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "UDP transport and rate limiting for VBAN"
+
+[dependencies]
+vban-core = { path = "../vban-core" }
+
+[dependencies.tokio]
+version = "1"
+optional = true
+default-features = false
+features = ["net", "rt", "rt-multi-thread", "time"]
+
+[dev-dependencies]
+proptest = "1"
+
+[features]
+tokio = ["dep:tokio"]
